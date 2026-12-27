@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kucina: Expiry Date Tracker</title>
+<meta name="description" content="kucina tracks when your food expires and reminds you before it does. Works offline, without an account.">
+<meta name="theme-color" content="#2457c5">
+<meta property="og:title" content="kucina: eat it before it expires">
+<meta property="og:description" content="An Android app that tracks when your food expires and reminds you before it does.">
+<meta property="og:image" content="https://kucinasupport.github.io/art/video.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="icon.png" alt="" width="44" height="44">kucina</a>
+  <nav aria-label="Page">
+    <a href="#try">Try it</a>
+    <a href="#video">Video</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Eat it before it&nbsp;expires</h1>
+    <p>kucina remembers every date in your kitchen and reminds you in time.</p>
+    <p class="actions">
+      <a class="button" href="#video">Watch the video</a>
+      <!-- When the app is public, replace this line with a button to its Google Play page. -->
+      <span>Coming to Google Play for Android</span>
+    </p>
+  </div>
+  <!-- Soonest on the left, like the list in the app. -->
+  <ul class="shelf" aria-label="Food on a shelf, sorted by the days it has left">
+    <li><img src="art/spinach.webp" alt="Spinach" width="516" height="415"><b class="soon">Today</b></li>
+    <li><img src="art/milk.webp" alt="Milk" width="226" height="406" style="--h:1.3"><b class="soon">1 day</b></li>
+    <li><img src="art/chicken.webp" alt="Chicken" width="356" height="383"><b class="week">2 days</b></li>
+    <li><img src="art/strawberry.webp" alt="Strawberries" width="322" height="448"><b class="week">4 days</b></li>
+    <li><img src="art/bread.webp" alt="Bread" width="383" height="378"><b class="week">6 days</b></li>
+    <li><img src="art/egg.webp" alt="Eggs" width="390" height="380" style="--h:.8"><b class="later">12 days</b></li>
+    <li><img src="art/cheese.webp" alt="Cheese" width="403" height="314" style="--h:.8"><b class="later">24 days</b></li>
+    <li><img src="art/jam.webp" alt="Jam" width="278" height="398" style="--h:1.1"><b class="later">8 months</b></li>
+  </ul>
+</section>
+
+<section class="try" id="try">
+  <div class="try-text">
+    <h2>Used it? Swipe right.</h2>
+    <p>Thrown away? Swipe left. Try it with these five.</p>
+    <div class="note" aria-live="polite">
+      <h3>Shopping list</h3>
+      <ul id="list"></ul>
+      <p id="empty">What is gone lands here, ready to buy again.</p>
+    </div>
+  </div>
+  <div class="try-deck">
+    <div class="deck" id="deck"></div>
+    <div class="answers" id="answers">
+      <button type="button" data-way="-1" class="thrown">Thrown away</button>
+      <button type="button" data-way="1" class="used">Used</button>
+    </div>
+  </div>
+</section>
+
+<section class="dates">
+  <img class="phone" src="art/phone-date.webp" alt="The app's camera reads the date on a milk carton and offers January 20, 2027" width="728" height="1495" loading="lazy">
+  <div>
+    <h2>It reads the date for you</h2>
+    <p>Point the camera at the package. kucina knows the many ways dates are printed.</p>
+    <dl>
+      <div><dt>MHD 20.01.27</dt><dd>January 20, 2027</dd></div>
+      <div><dt>EXP 03/2027</dt><dd>March 31, 2027</dd></div>
+      <div><dt>2027 JN 15</dt><dd>June 15, 2027</dd></div>
+      <div><dt>THT 05-03-2027</dt><dd>March 5 or May 3? You tap the right one.</dd></div>
+    </dl>
+    <p>Nothing is saved before you have checked the date.</p>
+  </div>
+</section>
+
+<section class="reminder">
+  <div>
+    <p class="clock" aria-hidden="true">9:00</p>
+    <div class="push">
+      <img src="icon.png" alt="" width="56" height="56">
+      <p><b>3 items expire soon</b><br>Spinach, Milk, Chicken breast</p>
+    </div>
+  </div>
+  <div>
+    <h2>One reminder a day</h2>
+    <p>You choose the time, and how many days ahead you want to know. After that, your phone stays quiet.</p>
+  </div>
+</section>
+
+<section class="meals">
+  <div class="meals-text">
+    <h2>Cook what you already have</h2>
+    <p>168 dishes with recipes. The ones that use up what expires first come first.</p>
+  </div>
+  <ul class="dishes" tabindex="0" aria-label="Some of the dishes">
+    <li><img src="art/dish-spinach-and-feta-omelette.webp" alt="" width="720" height="540" loading="lazy">Spinach and feta omelette</li>
+    <li><img src="art/dish-pancakes.webp" alt="" width="720" height="540" loading="lazy">Pancakes</li>
+    <li><img src="art/dish-bruschetta.webp" alt="" width="720" height="540" loading="lazy">Bruschetta</li>
+    <li><img src="art/dish-carrot-soup.webp" alt="" width="720" height="540" loading="lazy">Carrot soup</li>
+    <li><img src="art/dish-fried-noodles-with-vegetables.webp" alt="" width="720" height="540" loading="lazy">Fried noodles with vegetables</li>
+    <li><img src="art/dish-avocado-toast-with-egg.webp" alt="" width="720" height="540" loading="lazy">Avocado toast with egg</li>
+    <li><img src="art/dish-pasta-with-broccoli.webp" alt="" width="720" height="540" loading="lazy">Pasta with broccoli</li>
+    <li><img src="art/dish-french-toast.webp" alt="" width="720" height="540" loading="lazy">French toast</li>
+  </ul>
+</section>
+
+<section class="report">
+  <div>
+    <h2>See what you waste, and what you save</h2>
+    <p>The report shows how much you used in time, what it was worth, and what you throw away most. If it's always the milk, buy the smaller carton.</p>
+  </div>
+  <img class="phone" src="art/phone-report.webp" alt="The waste report with sample data: 82% used in time, $9.95 lost and $45.77 saved this month" width="868" height="1570" loading="lazy">
+</section>
+
+<section class="video" id="video">
+  <h2>kucina in 30 seconds</h2>
+  <video controls playsinline preload="none" poster="art/video.jpg" width="1920" height="1080" aria-label="30-second video of the app, without sound">
+    <source src="kucina.mp4" type="video/mp4">
+  </video>
+  <p>The video has no sound.</p>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>What does it cost?</summary><p>Nothing. kucina is paid for by ads. The waste report, the meal ideas and the shopping suggestions open with a short video ad.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. There is nothing to sign up for.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. Only looking up a new barcode and showing ads need the internet.</p></details>
+    <details><summary>Where is my data?</summary><p>Your food, dates and lists stay on your phone. The <a href="https://kucinasupport.github.io/kucina/privacy-policy.html">privacy policy</a> says what the ads and the barcode lookup send.</p></details>
+    <details><summary>Which languages does it speak?</summary><p>English, Spanish, German, French, Dutch and Italian.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Not yet. kucina starts on Android.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="row" aria-hidden="true">
+    <img src="art/carrot.webp" alt="" loading="lazy"><img src="art/avocado.webp" alt="" loading="lazy"><img src="art/honey.webp" alt="" loading="lazy"><img src="art/tomato.webp" alt="" loading="lazy"><img src="art/broccoli.webp" alt="" loading="lazy"><img src="art/coffee.webp" alt="" loading="lazy"><img src="art/banana.webp" alt="" loading="lazy">
+  </div>
+  <div class="foot">
+    <p class="brand"><img src="icon.png" alt="" width="44" height="44">kucina</p>
+    <p><a href="mailto:kucina.support@gmail.com">kucina.support@gmail.com</a></p>
+    <p><a href="https://kucinasupport.github.io/kucina/privacy-policy.html">Privacy policy</a></p>
+  </div>
+</footer>
+
+<script src="swipe.js"></script>
+</body>
+</html>
